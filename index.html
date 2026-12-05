@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIS — Spatial Web &amp; Real-Time 3D Studio</title>
+  <meta
+    name="description"
+    content="Aetheris crafts real-time 3D web experiences, interactive shaders, and spatial interfaces powered by Three.js."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Interactive Three.js Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Vignette Overlay -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Aetheris Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">AETHERIS</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Capabilities</a>
+        <a href="#showcase">Architecture</a>
+        <a href="#metrics">Performance</a>
+        <a href="#contact" class="nav-cta">Start a Project</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Real-Time WebGL &bull; Three.js Engine</span>
+          </div>
+          <h1>
+            Sculpting <span class="gradient-text">Living 3D Worlds</span> Directly in the Browser.
+          </h1>
+          <p class="hero-subtitle">
+            Move your cursor to bend the gravity field and scroll to explore our real-time
+            geometry pipeline. Built with zero heavy frameworks—pure HTML, CSS, JavaScript, and Three.js.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Launch Experience</a>
+            <a href="#features" class="btn btn-ghost">Explore Architecture</a>
+          </div>
+
+          <div class="scene-controls" role="group" aria-label="3D Scene Controls">
+            <span class="controls-label">Scene Mode:</span>
+            <button class="chip active" data-mode="nebula" type="button">Nebula Core</button>
+            <button class="chip" data-mode="wireframe" type="button">Wireframe Grid</button>
+            <button class="chip" data-mode="pulse" type="button">Hyper Pulse</button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#features" class="scroll-indicator" aria-label="Scroll to capabilities">
+        <span>Scroll to morph</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Core Capabilities</span>
+          <h2>Engineered for <span class="gradient-text">60 FPS Precision</span></h2>
+          <p>
+            Every frame is GPU-accelerated, blending procedural geometry, particle physics, and crisp
+            glassmorphic typography.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="glass-card reveal">
+            <div class="card-icon" aria-hidden="true">&#9670;</div>
+            <h3>Procedural Geometry</h3>
+            <p>
+              Dynamic icosahedral meshes and orbital torus rings deform smoothly in real time as you
+              scroll through each section.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="card-icon" aria-hidden="true">&#10022;</div>
+            <h3>2,400+ GPU Particles</h3>
+            <p>
+              Custom buffer attributes drive a multi-layered starfield and glowing dust halo with
+              sub-millisecond frame overhead.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="card-icon" aria-hidden="true">&#9673;</div>
+            <h3>Reactive Parallax</h3>
+            <p>
+              Mouse and touch gestures smoothly interpolate camera orientation and lighting accents
+              using damped spring physics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture / Showcase Section -->
+    <section class="showcase section" id="showcase">
+      <div class="container showcase-grid">
+        <div class="showcase-panel glass-card reveal">
+          <span class="eyebrow">Interactive Pipeline</span>
+          <h2>Scroll-Driven Camera Choreography</h2>
+          <p>
+            Instead of static video loops, the 3D scene responds directly to viewport progress—shifting
+            focal depth, orbital tilt, and emissive color temperatures on the fly.
+          </p>
+          <ul class="feature-list">
+            <li><span class="check">&#10003;</span> Automatic device pixel-ratio clamping for crisp retina rendering</li>
+            <li><span class="check">&#10003;</span> Graceful visibility pause when browser tabs are inactive</li>
+            <li><span class="check">&#10003;</span> Responsive resize handling across desktop, tablet, and mobile</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="metrics section" id="metrics">
+      <div class="container">
+        <div class="metrics-bar glass-card reveal">
+          <div class="metric-item">
+            <span class="metric-value" data-target="60" data-suffix=" FPS">0</span>
+            <span class="metric-label">Target Frame Rate</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-target="2400" data-suffix="+">0</span>
+            <span class="metric-label">Active 3D Vertices</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-target="0" data-suffix=" KB Build">0</span>
+            <span class="metric-label">Zero Bundler Required</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-target="100" data-suffix="%">0</span>
+            <span class="metric-label">Vanilla HTML / CSS / JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action / Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="cta-card glass-card reveal">
+          <span class="eyebrow">Ready to Build</span>
+          <h2>Bring Spatial Depth to Your Next Launch</h2>
+          <p>
+            Drop your email below to receive our WebGL starter kit or collaborate on a custom 3D
+            flagship page.
+          </p>
+
+          <form class="cta-form" id="cta-form" novalidate>
+            <label for="email-input" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="email-input"
+              name="email"
+              placeholder="you@studio.com"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="btn btn-primary">Request Access</button>
+          </form>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Aetheris Studio. Built with HTML, CSS, JavaScript &amp; Three.js.</p>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#features">Capabilities</a>
+        <a href="#showcase">Architecture</a>
+      </div>g
+    </div>
+  </footer>
+
+  <!-- Three.js UMD Build (works both via local server and direct file:// open) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
